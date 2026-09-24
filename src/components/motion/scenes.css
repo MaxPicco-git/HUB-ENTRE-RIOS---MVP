@@ -1,0 +1,251 @@
+/* ═══════════════ Escenas: saltos entre secciones + paginador ═══════════════ */
+
+.scene {
+  position: relative;
+  z-index: var(--z, 1);
+}
+/* La escena siguiente se monta sobre los últimos 100svh de la anterior */
+.scene--cover {
+  margin-top: -100svh;
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgb(138 61 255 / 0.1), transparent 60%),
+    rgb(21 21 21 / 0.86);
+  box-shadow: 0 -40px 80px -20px rgb(0 0 0 / 0.7);
+}
+.scene--pad {
+  padding-bottom: 100svh;
+}
+.scene__hold {
+  position: sticky;
+  top: var(--hold-top, 0px);
+  min-height: 100svh;
+  transform-origin: 50% 100%;
+}
+.scene__hold > * {
+  min-height: inherit;
+}
+
+/* Borde incandescente de la página que entra (el "blade" de la plantilla, en horizontal) */
+.scene__edge {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-volt) 20%, var(--color-acid) 50%, var(--color-volt) 80%, transparent);
+  box-shadow:
+    0 0 18px 2px rgb(197 255 59 / 0.55),
+    0 0 60px 8px rgb(138 61 255 / 0.35);
+}
+.scene__edge i {
+  position: absolute;
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(#f4ffd6, #f4ffd6) center / 1px 100% no-repeat,
+    linear-gradient(#f4ffd6, #f4ffd6) center / 100% 1px no-repeat;
+}
+.scene__edge i:first-child {
+  left: calc(var(--gutter) - 6px);
+}
+.scene__edge i:last-child {
+  right: calc(var(--gutter) - 6px);
+}
+
+html[data-motion="reduce"] .scene--cover {
+  margin-top: 0;
+  box-shadow: none;
+}
+html[data-motion="reduce"] .scene--pad {
+  padding-bottom: 0;
+}
+html[data-motion="reduce"] .scene__hold {
+  position: relative;
+  top: auto;
+  min-height: 0;
+}
+html[data-motion="reduce"] .scene__edge {
+  display: none;
+}
+html[data-motion="reduce"] .final__rings span {
+  animation: none;
+  opacity: 1;
+}
+
+/* ───────────── Salto: número de página que rueda ───────────── */
+.jump {
+  --t: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  pointer-events: none;
+  opacity: 0;
+}
+.jump__digits {
+  position: relative;
+  height: 1em;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 28vw, 26rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-acid);
+}
+.jump__digits span {
+  display: block;
+}
+.jump__from {
+  transform: translateY(calc(var(--t) * -100%));
+}
+.jump__to {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc((1 - var(--t)) * 100%));
+  color: var(--color-acid);
+  -webkit-text-stroke: 0;
+}
+.jump__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  letter-spacing: calc(0.1em + var(--t) * 0.25em);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.jump__line {
+  width: min(60vw, 32rem);
+  height: 1px;
+  transform: scaleX(var(--t));
+  background: linear-gradient(90deg, var(--color-volt), var(--color-acid));
+}
+
+/* ───────────── Paginador lateral ───────────── */
+.pager {
+  position: fixed;
+  right: clamp(0.75rem, 1.5vw, 1.5rem);
+  top: 50%;
+  z-index: 35;
+  display: none;
+  transform: translateY(-50%);
+}
+@media (min-width: 64rem) {
+  .pager {
+    display: flex;
+    gap: 0.75rem;
+  }
+}
+.pager__rail {
+  position: relative;
+  width: 1px;
+  background: var(--color-line-strong);
+}
+.pager__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transform: scaleY(0);
+  background: linear-gradient(var(--color-volt), var(--color-acid));
+  box-shadow: 0 0 8px rgb(197 255 59 / 0.6);
+}
+.pager ol {
+  display: grid;
+  gap: 0.125rem;
+}
+.pager__item {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 1.75rem;
+  padding: 0 0.25rem;
+  color: var(--color-text-faint);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  transition: color 250ms;
+}
+.pager__num {
+  position: relative;
+  min-width: 1.5rem;
+  text-align: right;
+}
+.pager__label {
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 300ms var(--ease-out-expo),
+    transform 400ms var(--ease-out-expo);
+}
+.pager:hover .pager__label,
+.pager__item:focus-visible .pager__label,
+.pager__item[aria-current="true"] .pager__label {
+  opacity: 1;
+  transform: none;
+}
+.pager__item:hover,
+.pager__item[aria-current="true"] {
+  color: var(--color-text);
+}
+.pager__item[aria-current="true"] .pager__num {
+  color: var(--color-acid);
+}
+.pager__item[aria-current="true"] .pager__num::after {
+  content: "";
+  position: absolute;
+  right: -0.95rem;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 999px;
+  background: var(--color-acid);
+  box-shadow: 0 0 10px var(--color-acid);
+}
+
+/* Barra de progreso de página (mobile y tablet) */
+.page-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 45;
+  height: 2px;
+  pointer-events: none;
+}
+.page-progress span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-volt), var(--color-acid));
+}
+@media (min-width: 64rem) {
+  .page-progress {
+    display: none;
+  }
+}
+
+/* Títulos partidos por GSAP: sin balanceo (las líneas ya están fijadas) */
+.is-split {
+  text-wrap: wrap;
+}
+
+/* Máscaras de línea con aire para descendentes (g, p, y, q) y acentos: no se recortan */
+.is-split .split-line-mask {
+  padding: 0.08em 0 0.2em;
+  margin: -0.08em 0 -0.2em;
+}
+
+/* Páginas que entran: fondo casi opaco para que no se lea la sección de atrás */
+.scene--cover {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgb(138 61 255 / 0.1), transparent 60%),
+    rgb(21 21 21 / 0.97);
+}

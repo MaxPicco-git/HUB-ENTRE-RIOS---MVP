@@ -1,0 +1,280 @@
+/* ═══════════════ Experiencia de flujo (segmentación + formularios) ═══════════════ */
+
+.flow {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  background-color: var(--color-ink-900);
+  background-image:
+    radial-gradient(70% 50% at 85% 0%, rgb(138 61 255 / 0.1), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
+  background-size:
+    100% 100%,
+    28px 28px;
+  background-attachment: fixed;
+}
+.flow__header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgb(27 27 27 / 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--color-line);
+}
+.flow__main {
+  padding-bottom: 6rem;
+}
+
+/* Columna del flujo */
+.flow-col {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Progreso: rail con nodos y cabeza incandescente */
+.progress {
+  --progress: 0;
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 20;
+  padding-block: 0.875rem 0.75rem;
+  background: linear-gradient(rgb(27 27 27 / 0.92), rgb(27 27 27 / 0.75));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.progress__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.625rem;
+  font-size: 0.875rem;
+}
+.progress__rail {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-line-strong);
+}
+.progress__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  background: linear-gradient(90deg, var(--color-volt), var(--color-acid));
+  transition: transform 700ms var(--ease-out-expo);
+}
+.progress__head {
+  position: absolute;
+  top: -3px;
+  left: calc(var(--progress) * 100%);
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 999px;
+  background: #f4ffd6;
+  box-shadow: 0 0 10px 2px rgb(197 255 59 / 0.8);
+  transition: left 700ms var(--ease-out-expo);
+}
+.progress__nodes {
+  position: absolute;
+  inset: -3px 0 auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.progress__nodes span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-ink-700);
+  box-shadow: 0 0 0 2px var(--color-ink-900);
+  transition: background-color 400ms;
+}
+.progress__nodes span[data-done="true"] {
+  background: var(--color-acid);
+}
+
+/* Paso: entrada con desplazamiento según la dirección */
+.step {
+  animation: step-in 520ms var(--ease-out-expo) both;
+}
+.step[data-direction="back"] {
+  animation-name: step-in-back;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+}
+@keyframes step-in-back {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -1.25rem, 0);
+  }
+}
+.step__title {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+}
+.step__lead {
+  color: var(--color-text-dim);
+  max-width: 36rem;
+}
+
+/* Barra de acciones fija al pie en mobile */
+.actions-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin-top: 2.5rem;
+  padding-block: 0.875rem calc(0.875rem + env(safe-area-inset-bottom));
+  background: linear-gradient(rgb(27 27 27 / 0), rgb(27 27 27 / 0.95) 30%);
+}
+.actions-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+@media (min-width: 48rem) {
+  .actions-bar {
+    position: static;
+    background: none;
+    padding-block: 0;
+  }
+}
+
+/* Tarjeta de perfil en la segmentación */
+.profile-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.125rem 1.25rem;
+  text-align: left;
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.025);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    box-shadow 250ms,
+    transform 400ms var(--ease-out-expo);
+}
+.profile-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone, var(--color-volt));
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left;
+  transition:
+    transform 600ms var(--ease-out-expo),
+    opacity 300ms;
+}
+.profile-card:hover {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+}
+.profile-card:hover::before {
+  opacity: 0.12;
+  transform: scaleX(1);
+}
+.profile-card[data-checked="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--tone, var(--color-volt));
+}
+.profile-card[data-checked="true"]::before {
+  opacity: 0.16;
+  transform: scaleX(1);
+}
+.profile-card__index {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font-size: 0.8125rem;
+  color: var(--color-text-dim);
+}
+.profile-card__title {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.profile-card__hint {
+  font-size: 0.9375rem;
+  color: var(--color-text-dim);
+  line-height: 1.35;
+}
+
+/* Tarjetas de etapa con indicador de madurez */
+.maturity {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 1.25rem;
+}
+.maturity span {
+  width: 4px;
+  border-radius: 1px;
+  background: var(--color-ink-600);
+}
+.maturity span[data-on="true"] {
+  background: var(--color-acid);
+}
+.choice[data-checked="true"] .maturity span[data-on="true"] {
+  box-shadow: 0 0 8px rgb(197 255 59 / 0.6);
+}
+
+/* Revisión */
+.review-block {
+  border-radius: 0.875rem;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  background: rgb(255 255 255 / 0.02);
+}
+.review-block dt {
+  font-size: 0.8125rem;
+  color: var(--color-text-faint);
+}
+.review-block dd {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Guardado */
+.save-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-faint);
+}
+.save-indicator::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-acid);
+}
+.save-indicator[data-state="saving"]::before {
+  background: var(--color-warn);
+  animation: var(--animate-pulse-soft);
+}
+
+/* Procesando diagnóstico */
+.processing {
+  position: relative;
+  width: 7rem;
+  aspect-ratio: 1;
+}
+.processing svg {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,56 @@
+/* Glifo animado "entramado" (usado en el hero y en estados de procesamiento) */
+.weave__track {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.16);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.weave__comet {
+  fill: none;
+  stroke: var(--color-acid);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 9 91;
+  animation: weave-comet 5.5s linear infinite;
+}
+.weave__comet--volt {
+  stroke: var(--color-volt-text);
+  stroke-dasharray: 5 95;
+  animation-delay: -2.75s;
+  opacity: 0.9;
+}
+.weave[data-busy="true"] .weave__comet {
+  animation-duration: 2.2s;
+}
+@keyframes weave-comet {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.weave__node {
+  fill: #d9d9d4;
+  animation: weave-node 3.3s ease-in-out infinite;
+}
+@keyframes weave-node {
+  0%,
+  100% {
+    fill: #8c8c87;
+  }
+  50% {
+    fill: #f0f0ea;
+  }
+}
+.weave__center {
+  fill: var(--color-acid);
+}
+.weave__halo {
+  animation: weave-halo 3s var(--ease-in-out-soft) infinite;
+  transform-origin: 50px 50px;
+}
+@keyframes weave-halo {
+  50% {
+    transform: scale(1.25);
+    opacity: 0.6;
+  }
+}
