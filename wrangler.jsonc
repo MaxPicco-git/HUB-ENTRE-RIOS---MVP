@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hub-entre-rios",
+  "name": "hub-entre-rios---mvp",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-10",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -10,12 +10,12 @@
   },
   "services": [
     // Autorreferencia que usa OpenNext para caché; el nombre debe coincidir con "name".
-    { "binding": "WORKER_SELF_REFERENCE", "service": "hub-entre-rios" }
+    { "binding": "WORKER_SELF_REFERENCE", "service": "hub-entre-rios---mvp" }
   ],
   "observability": { "enabled": true },
   "vars": {
     "AI_PROVIDER": "heuristic",
-    "NEXT_PUBLIC_SITE_URL": "https://hub-entre-rios.pages.dev"
+    "NEXT_PUBLIC_SITE_URL": "https://hub-entre-rios---mvp.workers.dev"
   }
   // Base de datos (recomendado): crear Hyperdrive apuntando a Supabase o Neon y descomentar.
   //   npx wrangler hyperdrive create hub-db --connection-string="postgres://..."
