@@ -6,10 +6,11 @@ import { Arrow, Wordmark } from "@/components/brand/mark";
 import { track } from "@/lib/analytics";
 
 const LINKS = [
-  { href: "/#caminos", label: "Caminos" },
-  { href: "/#sistema", label: "El sistema" },
-  { href: "/#ecosistema", label: "Ecosistema" },
-  { href: "/#vision", label: "Visión" },
+  { href: "/#publicos", label: "Para quién es" },
+  { href: "/como-funciona", label: "Cómo funciona" },
+  { href: "/#membresias", label: "Membresías" },
+  { href: "/#profesionales", label: "Profesionales" },
+  { href: "/#faq", label: "Preguntas" },
 ];
 
 export function SiteNav() {
