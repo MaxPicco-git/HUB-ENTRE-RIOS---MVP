@@ -1,30 +1,16 @@
-import type { SVGProps } from "react";
 
-/**
- * Glifo "Entramado": nueve nodos, dos trazas que se cruzan y el proyecto en el centro.
- */
-export function Mark({ className, ...props }: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className} {...props}>
-      <path d="M5 5 L16 16 L27 5 M5 27 L16 16 L27 27" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.4" />
-      <path d="M5 16 H27 M16 5 V27" stroke="currentColor" strokeOpacity=".2" strokeWidth="1.4" />
-      {[5, 16, 27].flatMap((x) =>
-        [5, 16, 27].map((y) =>
-          x === 16 && y === 16 ? null : <circle key={`${x}-${y}`} cx={x} cy={y} r="2.1" fill="currentColor" />,
-        ),
-      )}
-      <circle cx="16" cy="16" r="4.2" fill="var(--color-acid)" />
-    </svg>
-  );
+/** Isotipo Start Lab (archivo provisto por el cliente). */
+export function Mark({ className }: { className?: string }) {
+  return <img src="/brand/icon.png" alt="" aria-hidden="true" className={className} />;
 }
 
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <Mark className="size-7 text-text" />
+      <img src="/brand/icon.png" alt="" aria-hidden="true" className="size-8 rounded-[7px]" />
       <span className="flex flex-col leading-none">
-        <span className="text-[1.0625rem] tracking-[0.02em]">HUB</span>
-        <span className="text-[0.625rem] tracking-[0.22em] text-text-dim">ENTRE RÍOS</span>
+        <span className="text-[0.625rem] tracking-[0.24em] text-text-dim">START</span>
+        <span className="text-[1.0625rem] tracking-[0.04em]">LAB</span>
       </span>
     </span>
   );
