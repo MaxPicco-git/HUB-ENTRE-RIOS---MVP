@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacidad y datos personales",
-  description: "Cómo HUB ENTRE RÍOS trata los datos personales de quienes presentan proyectos o se suman a la red.",
+  description: "Cómo Start Lab trata los datos personales de quienes presentan proyectos o se suman a la red.",
   alternates: { canonical: "/privacidad" },
 };
 
@@ -31,7 +31,7 @@ const SECTIONS = [
   {
     title: "Con quién los compartimos",
     body: [
-      "Con el equipo de HUB ENTRE RÍOS y, cuando corresponda a tu acompañamiento, con los profesionales asignados a tu proyecto.",
+      "Con el equipo de Start Lab y, cuando corresponda a tu acompañamiento, con los profesionales asignados a tu proyecto.",
       "No vendemos ni cedemos tus datos. No publicamos tu proyecto sin tu consentimiento.",
     ],
   },
@@ -60,7 +60,7 @@ export default function PrivacidadPage() {
         </p>
         <h1 className="font-display text-[clamp(2.5rem,1.6rem+3.5vw,4.5rem)]">Privacidad</h1>
         <p className="mt-6 text-lg text-text-dim">
-          En HUB ENTRE RÍOS cuidamos la información que nos confiás. Esta política explica qué datos tratamos, para qué y cómo podés ejercer tus derechos.
+          En Start Lab cuidamos la información que nos confiás. Esta política explica qué datos tratamos, para qué y cómo podés ejercer tus derechos.
         </p>
         <p className="mt-4 rounded-lg bg-warn/[0.07] px-4 py-3 text-sm text-warn ring-1 ring-warn/20">
           Versión preliminar para el lanzamiento del MVP. Debe ser revisada por asesoría legal y completada con los datos del responsable de la base y el

@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <main id="contenido" className="grid min-h-svh place-items-center bg-ink-900 px-[var(--gutter)] py-16">
       <div className="grid max-w-lg justify-items-start gap-6">
-        <Link href="/" aria-label="HUB ENTRE RÍOS — inicio">
+        <Link href="/" aria-label="Start Lab — inicio">
           <Wordmark />
         </Link>
         <p className="index-label">

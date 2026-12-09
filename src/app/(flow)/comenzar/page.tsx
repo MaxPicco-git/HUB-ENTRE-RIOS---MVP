@@ -4,7 +4,7 @@ import { USER_TYPE_VALUES, type UserType } from "@/domain/catalog";
 
 export const metadata: Metadata = {
   title: "Elegí tu camino",
-  description: "Contanos quién sos y qué buscás. HUB ENTRE RÍOS te guía al camino adecuado: presentar un proyecto o sumarte a la red.",
+  description: "Contanos quién sos y qué buscás. Start Lab te guía al camino adecuado: presentar un proyecto o sumarte a la red.",
   alternates: { canonical: "/comenzar" },
 };
 

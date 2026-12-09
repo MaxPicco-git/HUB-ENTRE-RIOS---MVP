@@ -307,7 +307,7 @@ export function ProjectForm({ session }: { session: SessionInfo }) {
                   checked={consent}
                   onChange={setConsent}
                   error={errors.consent || errors["access.consent"]}
-                  text="Acepto que HUB ENTRE RÍOS procese estos datos para diagnosticar mi proyecto y contactarme. El diagnóstico automático no reemplaza una evaluación profesional."
+                  text="Acepto que Start Lab procese estos datos para diagnosticar mi proyecto y contactarme. El diagnóstico automático no reemplaza una evaluación profesional."
                 />
               </div>
             </section>

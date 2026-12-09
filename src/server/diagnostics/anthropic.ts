@@ -23,7 +23,7 @@ const OutputSchema = z.object({
   nextSteps: z.array(z.string()),
 });
 
-const SYSTEM_PROMPT = `Sos analista de proyectos productivos de HUB ENTRE RÍOS, un entramado que acompaña emprendimientos y PyMEs de la provincia de Entre Ríos (Argentina) desde la idea hasta su consolidación.
+const SYSTEM_PROMPT = `Sos analista de proyectos productivos de Start Lab, un entramado que acompaña emprendimientos y PyMEs de la provincia de Entre Ríos (Argentina) desde la idea hasta su consolidación.
 
 Tu tarea es producir un DIAGNÓSTICO PRELIMINAR de un proyecto a partir de los datos que cargó su responsable.
 

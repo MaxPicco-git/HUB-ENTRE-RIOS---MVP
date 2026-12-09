@@ -57,7 +57,7 @@ export async function GET(request: Request) {
   return new NextResponse(csv, {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="hub-entre-rios-proyectos-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "content-disposition": `attachment; filename="start-lab-proyectos-${new Date().toISOString().slice(0, 10)}.csv"`,
       "cache-control": "no-store",
     },
   });

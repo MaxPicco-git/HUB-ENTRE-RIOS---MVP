@@ -70,7 +70,7 @@ export function Ecosystem() {
               Todo lo que un proyecto necesita ya existe en la provincia. <span className="text-text-faint">Lo integramos.</span>
             </>
           }
-          lead="HUB ENTRE RÍOS no compite con quienes ya trabajan por el desarrollo productivo: los suma a una misma trama."
+          lead="Start Lab no compite con quienes ya trabajan por el desarrollo productivo: los suma a una misma trama."
         />
         <ul className="eco__grid">
           {ACTORS.map((a, i) => (

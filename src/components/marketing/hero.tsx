@@ -232,7 +232,7 @@ export function Hero() {
               <span>{SITE.coordinates}</span>
             </p>
             <h1 id="hero-title" className="hero__title font-display">
-              <span className="sr-only">HUB ENTRE RÍOS: </span>
+              <span className="sr-only">Start Lab: </span>
               <span className="hero__title-dim">No conectamos personas.</span> <span>Hacemos que los proyectos sucedan.</span>
             </h1>
             <p className="hero__lead">

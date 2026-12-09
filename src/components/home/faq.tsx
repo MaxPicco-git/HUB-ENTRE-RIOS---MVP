@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: "¿Tengo que contratar a los profesionales dentro de la plataforma?",
-    a: "Sí, y conviene: contratando dentro de HUB ENTRE RÍOS accedés a tarifas preferenciales, alcances claros por escrito y el respaldo del ecosistema si algo no sale como se acordó.",
+    a: "Sí, y conviene: contratando dentro de Start Lab accedés a tarifas preferenciales, alcances claros por escrito y el respaldo del ecosistema si algo no sale como se acordó.",
   },
   {
     q: "¿Qué pasa si mi proyecto todavía es una idea?",

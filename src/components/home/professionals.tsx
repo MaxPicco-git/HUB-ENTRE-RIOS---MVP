@@ -34,7 +34,7 @@ export function Professionals() {
               ¿Necesitás resolver algo puntual? No hace falta membresía.
             </h2>
             <p className="pros__lead" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
-              Contratás al especialista dentro de HUB ENTRE RÍOS y pagás menos que por fuera, con alcance definido y
+              Contratás al especialista dentro de Start Lab y pagás menos que por fuera, con alcance definido y
               respaldo del ecosistema. Sin seguimiento obligatorio de 6 meses.
             </p>
             <ul className="pros__areas" data-reveal style={{ "--i": 3 } as React.CSSProperties}>

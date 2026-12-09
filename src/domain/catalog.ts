@@ -1,5 +1,5 @@
 /**
- * Catálogos del dominio HUB ENTRE RÍOS.
+ * Catálogos del dominio Start Lab.
  *
  * Fuente única de verdad para valores que usan formularios, validaciones,
  * base de datos y la IA. Los valores (slugs) son estables: se guardan en DB.

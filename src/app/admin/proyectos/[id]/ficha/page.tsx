@@ -34,7 +34,7 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
       <article className="ficha">
         <header className="ficha__head">
           <div>
-            <p className="ficha__eyebrow">HUB ENTRE RÍOS · Ficha de proyecto</p>
+            <p className="ficha__eyebrow">Start Lab · Ficha de proyecto</p>
             <h1>{project.name}</h1>
             <p className="ficha__meta">
               {labelOf(SECTORS, project.sector)} · {project.locality}, {project.province} · {labelOf(PROJECT_STAGES, project.stage)}

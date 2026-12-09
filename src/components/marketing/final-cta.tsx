@@ -25,7 +25,7 @@ export function FinalCta() {
           Contanos en qué estás. En unos minutos vas a tener un diagnóstico inicial y el equipo del HUB va a conocer tu proyecto.
         </p>
         <div data-reveal style={{ "--i": 3 } as React.CSSProperties}>
-          <CtaPair location="final" secondary={{ href: "/comenzar", label: "Formar parte de HUB ENTRE RÍOS", id: "formar_parte" }} className="final__ctas" />
+          <CtaPair location="final" secondary={{ href: "/comenzar", label: "Formar parte de Start Lab", id: "formar_parte" }} className="final__ctas" />
         </div>
         <ul className="final__facts" data-reveal style={{ "--i": 4 } as React.CSSProperties}>
           <li>Unos 8 minutos</li>
@@ -70,7 +70,7 @@ export function SiteFooter() {
         </nav>
         <div className="footer__meta">
           <p className="index-label">Entre Ríos, Argentina · {SITE.coordinates}</p>
-          <p className="index-label">© {new Date().getFullYear()} HUB ENTRE RÍOS</p>
+          <p className="index-label">© {new Date().getFullYear()} Start Lab</p>
         </div>
       </div>
       <p className="footer__motto font-display" aria-hidden="true">

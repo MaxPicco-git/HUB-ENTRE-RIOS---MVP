@@ -8,7 +8,7 @@ export default function FlowLayout({ children }: { children: React.ReactNode }) 
     <div className="flow">
       <header className="flow__header">
         <div className="container-x flex h-[var(--nav-h)] items-center justify-between">
-          <Link href="/" aria-label="HUB ENTRE RÍOS — volver al inicio" className="rounded-md">
+          <Link href="/" aria-label="Start Lab — volver al inicio" className="rounded-md">
             <Wordmark />
           </Link>
           <Link href="/" className="btn btn-quiet btn-sm">

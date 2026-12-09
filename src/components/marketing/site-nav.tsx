@@ -38,7 +38,7 @@ export function SiteNav() {
   return (
     <header className="site-nav" data-scrolled={scrolled}>
       <nav aria-label="Principal" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-4">
-        <Link href="/" aria-label="HUB ENTRE RÍOS — inicio" className="rounded-md">
+        <Link href="/" aria-label="Start Lab — inicio" className="rounded-md">
           <Wordmark />
         </Link>
 

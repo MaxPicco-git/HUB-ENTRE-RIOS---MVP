@@ -149,7 +149,7 @@ function buildNarrative(input: DiagnosticInput, details: Detail[], s: Signals) {
   if (s.needs.has("financiamiento")) opportunities.push("Relevar líneas de crédito y programas públicos para proyectos productivos acordes a la etapa del proyecto.");
   if (s.tech < 2) opportunities.push("Incorporar herramientas de IA para tareas repetitivas (atención, contenidos, presupuestos) y liberar tiempo del equipo.");
   if (s.needs.has("socios")) opportunities.push("Conectar con socios estratégicos que aporten capacidades complementarias en lugar de desarrollarlas desde cero.");
-  opportunities.push(`Aprovechar la red de HUB ENTRE RÍOS para acceder a profesionales de ${mainNeedLabel?.toLowerCase() ?? "las áreas prioritarias"} con acompañamiento.`);
+  opportunities.push(`Aprovechar la red de Start Lab para acceder a profesionales de ${mainNeedLabel?.toLowerCase() ?? "las áreas prioritarias"} con acompañamiento.`);
 
   const risks: string[] = [];
   if (s.team === 0) risks.push("Dependencia de una sola persona para producir, vender y administrar.");
@@ -171,7 +171,7 @@ function buildNarrative(input: DiagnosticInput, details: Detail[], s: Signals) {
   if (s.team === 0) nextSteps.push("Identificar qué tareas delegar o tercerizar primero.");
   if (s.needs.has("legal") || s.needs.has("contabilidad")) nextSteps.push("Revisar con un profesional la situación fiscal y la forma jurídica más conveniente.");
   if (s.needs.has("branding") || s.needs.has("marketing")) nextSteps.push("Definir el mensaje central de la marca y un plan de contenidos de 30 días.");
-  nextSteps.push("Coordinar con el equipo de HUB ENTRE RÍOS una revisión del diagnóstico para definir el acompañamiento adecuado.");
+  nextSteps.push("Coordinar con el equipo de Start Lab una revisión del diagnóstico para definir el acompañamiento adecuado.");
 
   const average = details.reduce((acc, d) => acc + d.ratio, 0) / Math.max(details.length, 1);
   const summary = `${p.name} es un proyecto de ${p.sectorLabel.toLowerCase()} en ${p.locality} que se encuentra en etapa de ${p.stageLabel.toLowerCase()}. ${

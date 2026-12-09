@@ -314,7 +314,7 @@ export function OnboardingFlow({ initialType }: { initialType?: UserType }) {
               <Field label="¿Algo que quieras contarnos?" optional error={errors.message}>
                 {(p) => <TextArea {...p} rows={4} maxLength={800} value={contact.message} onChange={(e) => updateContact("message", e.target.value)} />}
               </Field>
-              <ConsentCheckbox checked={consent} onChange={setConsent} error={errors.consent} text="Acepto que HUB ENTRE RÍOS use estos datos para contactarme y evaluar mi incorporación a la red." />
+              <ConsentCheckbox checked={consent} onChange={setConsent} error={errors.consent} text="Acepto que Start Lab use estos datos para contactarme y evaluar mi incorporación a la red." />
               {formError ? (
                 <p role="alert" className="rounded-lg bg-danger/10 px-4 py-3 text-[0.9375rem] text-danger">
                   {formError}

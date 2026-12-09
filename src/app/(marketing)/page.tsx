@@ -15,7 +15,7 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${SITE.url}/#organization`,
       name: SITE.name,
-      alternateName: "HUB ER",
+      alternateName: "Start Lab Entre Ríos",
       description: SITE.description,
       slogan: SITE.motto,
       url: SITE.url,

@@ -1,5 +1,5 @@
 /**
- * Esquema de datos — HUB ENTRE RÍOS
+ * Esquema de datos — Start Lab
  *
  * Principio: el PROYECTO es la unidad central. Todo lo que el HUB hace
  * (diagnosticar, etiquetar, derivar, acompañar) cuelga de `projects`.

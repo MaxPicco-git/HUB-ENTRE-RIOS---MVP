@@ -12,7 +12,7 @@ import { Scene } from "@/components/motion/scene";
 export const metadata: Metadata = {
   title: "Cómo funciona",
   description:
-    "Detectamos, diagnosticamos, conectamos y potenciamos. Así ordena HUB ENTRE RÍOS un proyecto trabado para que vuelva a crecer.",
+    "Detectamos, diagnosticamos, conectamos y potenciamos. Así ordena Start Lab un proyecto trabado para que vuelva a crecer.",
   alternates: { canonical: "/como-funciona" },
 };
 
